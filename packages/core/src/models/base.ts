@@ -55,7 +55,7 @@ export abstract class BaseModel<T extends SVGElement> {
       return {
         x: (event.pageX / cssZoom - rect.left + offset.x) * scale,
         y: (event.pageY / cssZoom - rect.top + offset.y) * scale,
-        pressure: event.pressure,
+        pressure: event.pointerType === 'pen' ? event.pressure : 0.5,
       }
     }
     else {
@@ -66,7 +66,7 @@ export abstract class BaseModel<T extends SVGElement> {
       return {
         x: loc.x * scale,
         y: loc.y * scale,
-        pressure: event.pressure,
+        pressure: event.pointerType === 'pen' ? event.pressure : 0.5,
       }
     }
   }
